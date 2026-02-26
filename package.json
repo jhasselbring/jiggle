@@ -1,0 +1,14 @@
+{
+  "name": "jiggle",
+  "version": "1.0.0",
+  "description": "Mouse jiggler with natural movement and scheduling",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "@nut-tree-fork/nut-js": "^4.2.6",
+    "commander": "^14.0.3"
+  }
+}
