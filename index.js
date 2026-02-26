@@ -3,7 +3,12 @@ const { Mover } = require('./lib/mover');
 const { Scheduler } = require('./lib/scheduler');
 
 function parseRange(val) {
-  const [min, max] = val.split(',').map(Number);
+  const parts = val.split(',').map(Number);
+  if (parts.length === 1) {
+    if (isNaN(parts[0])) throw new Error(`Invalid value: ${val}`);
+    return [parts[0], parts[0]];
+  }
+  const [min, max] = parts;
   if (isNaN(min) || isNaN(max) || min > max) {
     throw new Error(`Invalid range: ${val}`);
   }
@@ -15,7 +20,7 @@ function collect(val, prev) {
 }
 
 program
-  .option('-i, --interval <min,max>', 'jiggle interval range in ms', '1000,2000')
+  .option('-i, --interval <ms>', 'jiggle interval in ms (single value or min,max)', '100,500')
   .option('-d, --distance <min,max>', 'movement distance range in px', '1,100')
   .option('-s, --schedule <spec>', 'schedule spec (day:startHHMM:windowMs-endHHMM:windowMs)', collect, [])
   .parse(process.argv);
