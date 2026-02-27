@@ -1,12 +1,18 @@
 {
-  "name": "jiggle",
-  "version": "1.0.0",
-  "description": "Mouse jiggler with natural movement and scheduling",
+  "name": "@tb.p/jiggle",
+  "version": "1.1.0",
+  "description": "CLI mouse jiggler with natural movement, configurable intervals and distance, and time-window scheduling",
   "main": "index.js",
+  "bin": {
+    "jiggle": "index.js"
+  },
   "scripts": {
     "start": "node index.js"
   },
   "type": "commonjs",
+  "publishConfig": {
+    "access": "public"
+  },
   "dependencies": {
     "@nut-tree-fork/nut-js": "^4.2.6",
     "commander": "^14.0.3"

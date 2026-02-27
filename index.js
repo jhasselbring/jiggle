@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 const { program } = require('commander');
 const { Mover } = require('./lib/mover');
 const { Scheduler } = require('./lib/scheduler');
